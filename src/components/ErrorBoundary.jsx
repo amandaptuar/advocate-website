@@ -30,7 +30,7 @@ export default class ErrorBoundary extends Component {
             Something went wrong
           </h1>
           <p style={{ color: '#4b5563', maxWidth: 440, marginBottom: 22 }}>
-            An unexpected display error occurred. Please reload the page or contact Adv. Viveak Wankhade at +91 74997 68417.
+            An unexpected display error occurred. Please reload the page or contact Adv. Vivek Wankhade at +91 74997 68417.
           </p>
           <button
             type="button"

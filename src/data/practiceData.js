@@ -257,21 +257,27 @@ export const whyChooseCards = [
 export const propertyFeatureCards = [
   {
     title: 'RERA Compliance',
-    desc: 'MahaRERA registration, compliance advisory, and complaint resolution for homebuyers and developers.',
+    desc: 'MahaRERA Section 18 possession delay, Form M & Form N filings, registration, and homebuyer remedies.',
     icon: 'building',
     img: '/gallery-courthouse.jpg',
+    route: '/practice/rera-compliance',
+    cta: 'View 9 RERA Services',
   },
   {
     title: 'Title Verification',
-    desc: '30+ year title chain analysis, ownership verification, 7/12 extracts, and encumbrance checks.',
+    desc: '30+ year title chain analysis, ownership verification, 7/12 extracts, and encumbrance checks in 5–7 days.',
     icon: 'searchDoc',
     img: '/gallery-lawbooks.jpg',
+    route: '/practice/property-verification',
+    cta: 'Explore Title Search',
   },
   {
     title: 'Due Diligence Reports',
-    desc: 'Comprehensive, bank-accepted legal reports and agreements ensuring complete peace of mind.',
+    desc: '35+ lawyer-verified checks covering project approvals, promoter track record, DP zoning, and agreements.',
     icon: 'doc',
     img: '/gallery-contract.jpg',
+    route: '/practice/property-verification',
+    cta: 'Open Due Diligence Report',
   },
 ]
 
@@ -289,7 +295,7 @@ export const processStepsHome = [
   {
     num: '03',
     title: 'Strategic Legal Action & Resolution',
-    desc: 'Adv. Viveak Wankhade delivers bank-accepted Title Reports, precision legal drafting, MahaRERA filings, or strong courtroom advocacy.',
+    desc: 'Adv. Vivek Wankhade delivers bank-accepted Title Reports, precision legal drafting, MahaRERA filings, or strong courtroom advocacy.',
   },
 ]
 
@@ -383,7 +389,7 @@ export const faqItems = [
     a: 'In Maharashtra and across India, claims from minor heirs, ancestral partitions, unreleased mortgages, or pending civil litigation can surface decades later. Our multi-layered 30+ year title search verifies the complete ownership chain, 7/12 extracts, encumbrance certificates, and municipal/RERA approvals before you invest.',
   },
   {
-    q: 'How can Adv. Viveak Wankhade assist with MahaRERA & delayed possession issues?',
+    q: 'How can Adv. Vivek Wankhade assist with MahaRERA & delayed possession issues?',
     a: 'We represent homebuyers before MahaRERA and the RERA Appellate Tribunal for delayed possession compensation, interest recovery, refund claims, and structural defects — as well as advising developers on project registration and quarterly compliance.',
   },
   {

@@ -160,9 +160,15 @@ export const BoltIcon = ({ size = 13 }) => (
   </svg>
 )
 
-export const ChatBubbleIcon = ({ size = 24 }) => (
-  <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor">
-    <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" />
+export const ChatBubbleIcon = ({ size = 26 }) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="none">
+    <path
+      d="M12 3C6.9 3 2.8 6.5 2.8 10.9c0 2.3 1.1 4.4 3 5.8L4.9 20.6c-.1.5.4.9.9.7l4.2-1.8c.6.1 1.3.2 2 .2 5.1 0 9.2-3.5 9.2-7.9S17.1 3 12 3z"
+      fill="#ffffff"
+    />
+    <circle cx="8.5" cy="11" r="1.35" fill="#1c357b" />
+    <circle cx="12" cy="11" r="1.35" fill="#ff9900" />
+    <circle cx="15.5" cy="11" r="1.35" fill="#1c357b" />
   </svg>
 )
 

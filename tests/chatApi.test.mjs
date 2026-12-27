@@ -82,5 +82,5 @@ test('getLocalLegalReply answers legal queries and declines off-topic queries', 
   assert.ok(rera.toLowerCase().includes('maharera'))
 
   const offTopic = getLocalLegalReply('Write a python script for sorting numbers')
-  assert.ok(offTopic.includes('Adv. Viveak Wankhade') || offTopic.includes('legal'))
+  assert.ok(offTopic.includes('Adv. Vivek Wankhade') || offTopic.includes('legal'))
 })

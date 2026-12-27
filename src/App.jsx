@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route, Link, useNavigate, useLocation, useParams
 import SEO from './components/SEO'
 import ErrorBoundary from './components/ErrorBoundary'
 import LegalChatbot from './components/LegalChatbot'
+import DueDiligenceView from './components/DueDiligenceView'
+import ReraComplianceView from './components/ReraComplianceView'
+import PracticeShowcaseView from './components/PracticeShowcaseView'
 import { validateConsultationForm, buildWhatsAppConsultationUrl } from './utils/validation'
 import { homeSEO, practiceSEO, getPracticeStructuredData } from './data/seoMetadata'
 import {
@@ -31,7 +34,6 @@ import {
   CrossCircleRed,
   ChevronDown,
   ArrowR,
-  ArrowL,
   BoltIcon,
   WhatsAppIcon,
   PracticeIcon,
@@ -40,7 +42,7 @@ import {
 import './index.css'
 
 /* ===== SCROLL REVEAL HOOK ===== */
-function useReveal() {
+function useReveal(dep = null) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll('.rv'))
     if (els.length === 0) return
@@ -59,19 +61,31 @@ function useReveal() {
           }
         })
       },
-      { rootMargin: '0px 0px -30px 0px', threshold: 0.05 }
+      { rootMargin: '0px 0px -20px 0px', threshold: 0.02 }
     )
 
     els.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight - 20) {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
         el.classList.add('vis')
       } else {
         observer.observe(el)
       }
     })
 
-    return () => observer.disconnect()
-  }, [])
+    // Safety fallback so sections/forms never stay stuck at opacity: 0
+    const safetyTimer = setTimeout(() => {
+      els.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight + 120) {
+          el.classList.add('vis')
+        }
+      })
+    }, 350)
+
+    return () => {
+      observer.disconnect()
+      clearTimeout(safetyTimer)
+    }
+  }, [dep])
 }
 
 /* ===== NAVBAR COMPONENT ===== */
@@ -143,10 +157,10 @@ function Navbar() {
             window.scrollTo({ top: 0, behavior: 'smooth' })
           }}
         >
-          <img src="/logo.png" alt="Legal Home Solutions - Adv. Viveak Wankhade Logo" className="nb-logo-img" />
+          <img src="/logo.png" alt="Legal Home Solutions - Adv. Vivek Wankhade Logo" className="nb-logo-img" />
           <div className="nb-txt">
             <span className="nb-brand-row">
-              <span className="nb-blue">Adv. Viveak</span> <span className="nb-orange">Wankhade</span>
+              <span className="nb-blue">Adv. Vivek</span> <span className="nb-orange">Wankhade</span>
             </span>
             <span className="nb-sub">LEGAL HOME SOLUTIONS &bull; PUNE</span>
           </div>
@@ -222,10 +236,10 @@ function Footer() {
       <div className="ft-inner">
         <div className="ft-brand">
           <div className="ft-logo-wrap">
-            <img src="/logo.png" alt="Legal Home Solutions - Adv. Viveak Wankhade Logo" className="ft-logo-img" />
+            <img src="/logo.png" alt="Legal Home Solutions - Adv. Vivek Wankhade Logo" className="ft-logo-img" />
             <div>
               <div className="ft-brand-title">
-                Adv. Viveak <span className="ft-orange">Wankhade</span>
+                Adv. Vivek <span className="ft-orange">Wankhade</span>
               </div>
               <div className="ft-brand-sub">L E G A L &nbsp; H O M E &nbsp; S O L U T I O N S</div>
             </div>
@@ -269,7 +283,7 @@ function Footer() {
             </li>
             <li>
               <span className="ft-contact-lbl">Email:</span>{' '}
-              <a href="mailto:adv.viveakwankhade@gmail.com" className="ft-orange-link">adv.viveakwankhade@gmail.com</a>
+              <a href="mailto:advvivekwankhade@gmail.com" className="ft-orange-link">advvivekwankhade@gmail.com</a>
             </li>
             <li className="ft-addr">
               District &amp; Session Court, Shivajinagar, Pune 411005
@@ -280,7 +294,7 @@ function Footer() {
 
       <div className="ft-bar">
         <p>
-          Copyright &copy; 2026 Adv. Viveak Wankhade &mdash; Legal Home Solutions. All Rights Reserved.
+          Copyright &copy; 2026 Adv. Vivek Wankhade &mdash; Legal Home Solutions. All Rights Reserved.
         </p>
       </div>
     </footer>
@@ -388,7 +402,7 @@ function HomePage() {
                 As per the rules of the Bar Council of India, advocates are not permitted to solicit work or advertise. By clicking &ldquo;I Agree&rdquo;, the user acknowledges:
               </p>
               <ol>
-                <li>There has been no advertisement, personal communication, solicitation, invitation or inducement of any sort from Adv. Viveak Wankhade to solicit any work.</li>
+                <li>There has been no advertisement, personal communication, solicitation, invitation or inducement of any sort from Adv. Vivek Wankhade to solicit any work.</li>
                 <li>The user wishes to gain more information about the advocate for his/her own use.</li>
                 <li>The information is provided to the user only on his/her specific request.</li>
                 <li>This website is solely for informational purposes and should not be interpreted as soliciting or advertisement.</li>
@@ -406,7 +420,7 @@ function HomePage() {
         <div className="hero-bg">
           <img
             src="/hero-banner.jpg"
-            alt="Indian Judiciary High Court and District Court Representation - Advocate Viveak Wankhade Pune"
+            alt="Indian Judiciary High Court and District Court Representation - Advocate Vivek Wankhade Pune"
             fetchPriority="high"
             loading="eager"
           />
@@ -419,7 +433,7 @@ function HomePage() {
 
           <h1 className="hero-title">
             Advocate <br />
-            <span className="hi">Viveak Wankhade</span>
+            <span className="hi">Vivek Wankhade</span>
           </h1>
 
           <p className="hero-sub">
@@ -498,7 +512,7 @@ function HomePage() {
                   <img src="/about-image.jpg" alt="District and Session Court Legal Representation" loading="lazy" />
                   <div className="why-visual-caption">
                     <ShieldIcon size={16} />
-                    <span>Adv. Viveak Wankhade &bull; District &amp; Session Court, Pune</span>
+                    <span>Adv. Vivek Wankhade &bull; District &amp; Session Court, Pune</span>
                   </div>
                 </div>
 
@@ -524,7 +538,7 @@ function HomePage() {
               </div>
               <div className="why-right-grid">
                 {propertyFeatureCards.map((card) => (
-                  <div className="why-feature-card" key={card.title}>
+                  <Link to={card.route} className="why-feature-card why-feature-link" key={card.title}>
                     <div className="why-feature-thumb">
                       <img src={card.img} alt={card.title} loading="lazy" />
                       <div className="navy-sq-icon">
@@ -534,14 +548,17 @@ function HomePage() {
                     <div className="why-feature-body">
                       <h3>{card.title}</h3>
                       <p>{card.desc}</p>
+                      <span className="svc-more" style={{ marginTop: 12 }}>
+                        {card.cta} <ArrowR size={13} />
+                      </span>
                     </div>
-                  </div>
+                  </Link>
                 ))}
 
                 <div className="why-dark-cta-card">
                   <div className="why-cta-badge">Direct Legal Help</div>
                   <h3>Ready to Get Started?</h3>
-                  <p>Talk to Adv. Viveak Wankhade today for a strategic legal consultation.</p>
+                  <p>Talk to Adv. Vivek Wankhade today for a strategic legal consultation.</p>
                   <a href="tel:+917499768417" className="btn-orange-pill-full">
                     <PhoneIcon size={16} /> Call: +91 74997 68417
                   </a>
@@ -571,13 +588,13 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 4. ABOUT ADV. VIVEAK WANKHADE SECTION */}
+      {/* 4. ABOUT ADV. Vivek WANKHADE SECTION */}
       <section className="sec sec-tint" id="about">
         <div className="container">
           <div className="txt-c rv">
             <div className="pill-badge">About Us</div>
             <h2 className="sec-heading">
-              Meet <span className="hi">Adv. Viveak Wankhade</span>
+              Meet <span className="hi">Adv. Vivek Wankhade</span>
             </h2>
             <p className="sec-sub">
               A trusted name in legal practice at the District and Session Court, Pune
@@ -589,7 +606,7 @@ function HomePage() {
               <div className="abt-img-frame">
                 <img
                   src="/image.png"
-                  alt="Advocate Viveak Wankhade - District and Session Court, Pune"
+                  alt="Advocate Vivek Wankhade - District and Session Court, Pune"
                   loading="lazy"
                   decoding="async"
                 />
@@ -605,7 +622,7 @@ function HomePage() {
               <h3>Dedicated Advocacy &amp; Precision Legal Solutions</h3>
               <MobileReadMore label="Read Full Profile" lessLabel="Show Less">
                 <p>
-                  Adv. Viveak Wankhade is a distinguished legal practitioner based in Pune, specializing in property law, civil litigation, criminal defence, and cyber crime matters. With years of dedicated service at the District and Session Court, Pune, he has built a reputation for meticulous case preparation and unwavering commitment to his clients.
+                  Adv. Vivek Wankhade is a distinguished legal practitioner based in Pune, specializing in property law, civil litigation, criminal defence, and cyber crime matters. With years of dedicated service at the District and Session Court, Pune, he has built a reputation for meticulous case preparation and unwavering commitment to his clients.
                 </p>
                 <p>
                   His practice encompasses comprehensive legal services with particular expertise in RERA compliance, property verification, due diligence, and cyber security law. Adv. Wankhade combines deep legal knowledge with practical understanding of property and IT law across major Indian cities.
@@ -631,7 +648,7 @@ function HomePage() {
                   Schedule Consultation
                 </a>
                 <a
-                  href="https://wa.me/917499768417?text=Hello%20Adv.%20Viveak%20Wankhade%2C%20I%20would%20like%20to%20book%20a%20legal%20consultation."
+                  href="https://wa.me/917499768417?text=Hello%20Adv.%20Vivek%20Wankhade%2C%20I%20would%20like%20to%20book%20a%20legal%20consultation."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-navy-outline"
@@ -766,7 +783,7 @@ function HomePage() {
             <div className="process-photo-card">
               <img
                 src="/hero-law-bg.jpg"
-                alt="Legal Consultation & Case Strategy - Adv. Viveak Wankhade"
+                alt="Legal Consultation & Case Strategy - Adv. Vivek Wankhade"
                 loading="lazy"
               />
             </div>
@@ -780,7 +797,7 @@ function HomePage() {
           <div className="txt-c rv">
             <div className="pill-badge">Comparison</div>
             <h2 className="sec-heading">
-              Why <span className="hi">Adv. Viveak Wankhade</span> Stands Out
+              Why <span className="hi">Adv. Vivek Wankhade</span> Stands Out
             </h2>
             <p className="sec-sub">
               Don&apos;t settle for unverified advice when your property, liberty, and rights are on the line.
@@ -792,7 +809,7 @@ function HomePage() {
               <thead>
                 <tr>
                   <th>Feature</th>
-                  <th className="cmp-highlight-th">Adv. Viveak Wankhade (Legal Home Solutions)</th>
+                  <th className="cmp-highlight-th">Adv. Vivek Wankhade (Legal Home Solutions)</th>
                   <th>Local Agents / Unverified Brokers</th>
                 </tr>
               </thead>
@@ -829,7 +846,7 @@ function HomePage() {
                 <div className="cmp-m-row cmp-m-ours">
                   <CheckCircleGreen size={18} />
                   <div>
-                    <span className="cmp-m-tag">Adv. Viveak Wankhade</span>
+                    <span className="cmp-m-tag">Adv. Vivek Wankhade</span>
                     <p>{row.ours}</p>
                   </div>
                 </div>
@@ -938,14 +955,14 @@ function HomePage() {
           <div className="txt-c rv">
             <div className="pill-badge pill-badge-dark">Contact Us</div>
             <h2 className="contact-heading">
-              Consult <span className="hi">Adv. Viveak Wankhade</span> Today
+              Consult <span className="hi">Adv. Vivek Wankhade</span> Today
             </h2>
             <p className="contact-sub">
               Schedule a consultation for property due diligence, MahaRERA, civil, criminal, cyber crime, or legal drafting
             </p>
           </div>
 
-          <form className="contact-form-box rv" onSubmit={handleWhatsAppSubmit} noValidate>
+          <form className="contact-form-box" onSubmit={handleWhatsAppSubmit} noValidate>
             <div className="cf-group">
               <input
                 type="text"
@@ -1024,11 +1041,11 @@ function HomePage() {
                 <div className="ci-val">+91 74997 68417</div>
               </div>
             </a>
-            <a href="mailto:adv.viveakwankhade@gmail.com" className="ci-pill">
+            <a href="mailto:advvivekwankhade@gmail.com" className="ci-pill">
               <span className="ci-ic"><MailIcon size={16} /></span>
               <div>
                 <div className="ci-lbl">Email</div>
-                <div className="ci-val">adv.viveakwankhade@gmail.com</div>
+                <div className="ci-val">advvivekwankhade@gmail.com</div>
               </div>
             </a>
             <div className="ci-pill">
@@ -1053,19 +1070,28 @@ function HomePage() {
 }
 
 /* ===== PRACTICE AREA PAGE ===== */
-function PracticePage() {
-  const { id } = useParams()
+function PracticePage({ forcedId = null }) {
+  const params = useParams()
+  const id = forcedId || params.id
+  const location = useLocation()
   const area = practiceAreas.find((p) => p.id === id)
-  useReveal()
+  useReveal(id)
 
   useEffect(() => {
+    if (location.hash) {
+      const target = document.getElementById(location.hash.slice(1))
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' })
+        return
+      }
+    }
     window.scrollTo(0, 0)
-  }, [id])
+  }, [id, location.hash])
 
   if (!area) {
     return (
       <div className="not-found-wrap">
-        <SEO title="Practice Area Not Found | Adv. Viveak Wankhade" noIndex={true} />
+        <SEO title="Practice Area Not Found | Adv. Vivek Wankhade" noIndex={true} />
         <div className="pill-badge">Not Found</div>
         <h2>Practice Area Not Found</h2>
         <p>The practice area you&apos;re looking for doesn&apos;t exist.</p>
@@ -1075,7 +1101,7 @@ function PracticePage() {
   }
 
   const meta = practiceSEO[id] || {
-    title: `${area.title} | Adv. Viveak Wankhade | Pune Advocate`,
+    title: `${area.title} | Adv. Vivek Wankhade | Pune Advocate`,
     description: area.desc,
     canonicalPath: `/practice/${id}`,
     keywords: `${area.title}, Advocate Pune, Lawyer Pune, Legal Counsel Maharashtra`,
@@ -1093,148 +1119,30 @@ function PracticePage() {
         structuredData={structuredData}
       />
 
-      {/* 1. HERO BANNER */}
-      <section className="prac-hero">
-        <div className="prac-hero-inner">
-          <Link to="/" className="ph-back">
-            <ArrowL size={14} /> Back to Home
-          </Link>
-          <div className="pill-badge pill-badge-dark" style={{ marginBottom: 16 }}>
-            {area.tagline}
-          </div>
-          <h1>
-            {area.title.split(' ').slice(0, -1).join(' ')}{' '}
-            <span className="hi">{area.title.split(' ').slice(-1)}</span>
-          </h1>
-          <p className="ph-desc">{area.desc}</p>
-          <div className="ph-btns">
-            <a
-              href={`https://wa.me/917499768417?text=${encodeURIComponent(
-                `Hello Adv. Viveak Wankhade, I need consultation regarding ${area.title}`
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-orange-rect"
-            >
-              Book Consultation
-            </a>
-            <a href="tel:+917499768417" className="btn-outline-white">
-              Call +91 74997 68417
-            </a>
-          </div>
-        </div>
-      </section>
+      {id === 'property-verification' ? (
+        <DueDiligenceView area={area} />
+      ) : id === 'rera-compliance' ? (
+        <ReraComplianceView area={area} />
+      ) : (
+        <PracticeShowcaseView area={area} />
+      )}
 
-      {/* 2. CORE PILLARS */}
-      <section className="sec">
-        <div className="container">
-          <div className="txt-c rv">
-            <div className="pill-badge">Our Approach</div>
-            <h2 className="sec-heading">
-              Trusted <span className="hi">{area.title}</span> Experts
-            </h2>
-            <p className="sec-sub">{area.tagline}</p>
-          </div>
-          <div className="prac-pillars-grid rv">
-            {area.pillars.map((p, i) => (
-              <div className="prac-pillar-card" key={i}>
-                <div className="navy-sq-icon" style={{ margin: '0 auto 18px' }}>
-                  <CheckSquareIcon size={22} />
-                </div>
-                <h3>{p.title}</h3>
-                <p>{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. KEY SERVICES GRID */}
+      {/* 4. RELATED PRACTICE AREAS */}
       <section className="sec sec-tint">
         <div className="container">
-          <div className="txt-c rv">
-            <div className="pill-badge">Services</div>
-            <h2 className="sec-heading">
-              Key <span className="hi">Services</span>
-            </h2>
-            <p className="sec-sub">Comprehensive legal solutions in {area.title.toLowerCase()}</p>
-          </div>
-          <div className="svc-grid-3">
-            {area.keyServices.map((ks, i) => (
-              <div className="svc-card rv" key={i}>
-                <div className="svc-card-icon">
-                  <PracticeIcon iconKey={area.iconKey} size={22} />
-                </div>
-                <div className="svc-card-body">
-                  <h3>{ks.title}</h3>
-                  <p>{ks.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. DETAILED CONTENT SECTIONS */}
-      <section className="sec">
-        <div className="prac-detail-inner">
-          <MobileReadMore label="Read Full Legal Details" lessLabel="Show Less">
-            {area.sections.map((s, i) => (
-              <div className="prac-detail-block rv" key={i}>
-                <div className="prac-detail-num">0{i + 1}</div>
-                <h2>{s.heading}</h2>
-                {s.text && <p>{s.text}</p>}
-                {s.list && (
-                  <div className="prac-detail-list">
-                    {s.list.map((item, j) => (
-                      <div className="prac-detail-list-item" key={j}>
-                        <CheckCircleGreen size={16} />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </MobileReadMore>
-        </div>
-      </section>
-
-      {/* 5. PROCESS STEPS */}
-      <section className="sec sec-tint">
-        <div className="container">
-          <div className="txt-c rv">
-            <div className="pill-badge">How We Work</div>
-            <h2 className="sec-heading">
-              Our <span className="hi">Process</span>
-            </h2>
-            <p className="sec-sub">A structured approach to handling your {area.title.toLowerCase()} matter</p>
-          </div>
-          <div className="prac-process-grid">
-            {area.processSteps.map((step, i) => (
-              <div className="prac-process-card rv" key={i}>
-                <div className="prac-process-num">{step.num}</div>
-                <h3>{step.title}</h3>
-                <p>{step.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. RELATED PRACTICE AREAS */}
-      <section className="sec">
-        <div className="container">
-          <div className="txt-c rv">
+          <div className="txt-c">
             <div className="pill-badge">Explore More</div>
             <h2 className="sec-heading">
               Related <span className="hi">Practice Areas</span>
             </h2>
-            <p className="sec-sub">Other areas of legal expertise offered by Adv. Viveak Wankhade</p>
+            <p className="sec-sub">Other areas of legal expertise offered by Adv. Vivek Wankhade</p>
+          </div>
+          <div className="mobile-swipe-hint mobile-swipe-hint-right" aria-hidden="true">
+            <span>Swipe areas</span> <ArrowR size={12} />
           </div>
           <div className="svc-grid-3">
             {relatedAreas.map((ra) => (
-              <Link to={`/practice/${ra.id}`} className="svc-card rv" key={ra.id}>
+              <Link to={`/practice/${ra.id}`} className="svc-card" key={ra.id}>
                 <div className="svc-card-icon">
                   <PracticeIcon iconKey={ra.iconKey} size={22} />
                 </div>
@@ -1253,13 +1161,13 @@ function PracticePage() {
 
       {/* 7. FULL CTA SECTION */}
       <section className="prac-cta-full">
-        <div className="prac-cta-full-inner rv">
+        <div className="prac-cta-full-inner">
           <div className="pill-badge pill-badge-dark" style={{ marginBottom: 14 }}>Get Started</div>
           <h2>
             Need Legal Assistance with <span className="hi">{area.title}</span>?
           </h2>
           <p>
-            Schedule a consultation with Adv. Viveak Wankhade for expert legal advice and representation.
+            Schedule a consultation with Adv. Vivek Wankhade for expert legal advice and representation.
           </p>
           <div className="prac-cta-btns">
             <a href="tel:+917499768417" className="btn-orange-rect">
@@ -1267,7 +1175,7 @@ function PracticePage() {
             </a>
             <a
               href={`https://wa.me/917499768417?text=${encodeURIComponent(
-                `Hello Adv. Viveak Wankhade, I need consultation regarding ${area.title}`
+                `Hello Adv. Vivek Wankhade, I need consultation regarding ${area.title}`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -1286,7 +1194,7 @@ function PracticePage() {
 function NotFoundPage() {
   return (
     <section className="not-found-wrap">
-      <SEO title="404: Page Not Found | Adv. Viveak Wankhade" noIndex={true} />
+      <SEO title="404: Page Not Found | Adv. Vivek Wankhade" noIndex={true} />
       <div className="pill-badge">Error 404</div>
       <h2>
         Page <span className="hi">Not Found</span>
@@ -1308,6 +1216,7 @@ function App() {
         <main>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/due-diligence" element={<PracticePage forcedId="property-verification" />} />
             <Route path="/practice/:id" element={<PracticePage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>

@@ -14,7 +14,7 @@ const INITIAL_MESSAGES = [
   {
     id: 'welcome',
     role: 'assistant',
-    text: `Namaste! How can **Adv. Viveak Wankhade's** legal desk assist you today?`,
+    text: `Namaste! How can **Adv. Vivek Wankhade's** legal desk assist you today?`,
   },
 ]
 
@@ -108,23 +108,23 @@ export default function LegalChatbot() {
     'Legal consultation inquiry'
 
   const whatsappUrl = `https://wa.me/917499768417?text=${encodeURIComponent(
-    `Hello Adv. Viveak Wankhade, I need legal assistance regarding: ${lastUserQuery}`
+    `Hello Adv. Vivek Wankhade, I need legal assistance regarding: ${lastUserQuery}`
   )}`
 
   return (
     <>
-      <div className="floating-actions-stack">
-        <a
-          href="https://wa.me/917499768417?text=Hello%20Adv.%20Viveak%20Wankhade%2C%20I%20would%20like%20to%20inquire%20about%20legal%20consultation."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="wa-float-btn"
-          title="WhatsApp Adv. Viveak Wankhade"
-          aria-label="Chat with Adv. Viveak Wankhade on WhatsApp"
-        >
-          <WhatsAppIcon size={24} fill="#ffffff" />
-        </a>
+      <a
+        href="https://wa.me/917499768417?text=Hello%20Adv.%20Vivek%20Wankhade%2C%20I%20would%20like%20to%20inquire%20about%20legal%20consultation."
+        target="_blank"
+        rel="noopener noreferrer"
+        className="wa-float-btn"
+        title="WhatsApp Adv. Vivek Wankhade"
+        aria-label="Chat with Adv. Vivek Wankhade on WhatsApp"
+      >
+        <WhatsAppIcon size={24} fill="#ffffff" />
+      </a>
 
+      <div className="floating-actions-stack">
         <button
           ref={toggleBtnRef}
           type="button"
@@ -132,27 +132,28 @@ export default function LegalChatbot() {
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close Legal Assistant' : 'Open Legal Assistant'}
           aria-expanded={open}
-          title="Adv. Viveak Wankhade — Legal Assistant"
+          title="Adv. Vivek Wankhade — Legal Assistant"
         >
           {open ? (
             <span className="chat-fab-close" aria-hidden="true">&times;</span>
           ) : (
-            <ChatBubbleIcon size={24} />
+            <ChatBubbleIcon size={27} />
           )}
+          {!open && <span className="chat-fab-online-dot" aria-hidden="true" />}
           {!open && <span className="chat-fab-ping" aria-hidden="true" />}
         </button>
       </div>
 
       {open && (
-        <div className="cb-window" role="dialog" aria-modal="false" aria-label="Adv. Viveak Wankhade Legal Assistant">
+        <div className="cb-window" role="dialog" aria-modal="false" aria-label="Adv. Vivek Wankhade Legal Assistant">
           <div className="cb-header">
             <div className="cb-header-left">
               <div className="cb-avatar">
-                <img src="/image.png" alt="Adv. Viveak Wankhade" />
+                <img src="/image.png" alt="Adv. Vivek Wankhade" />
                 <span className="cb-status-dot" aria-hidden="true" />
               </div>
               <div className="cb-title-group">
-                <div className="cb-title">Adv. Viveak Wankhade</div>
+                <div className="cb-title">Adv. Vivek Wankhade</div>
                 <div className="cb-subtitle">Legal Home Solutions</div>
               </div>
             </div>

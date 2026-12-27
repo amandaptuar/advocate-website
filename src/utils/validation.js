@@ -59,7 +59,7 @@ export function buildWhatsAppConsultationUrl(cleaned) {
 📝 *Legal Query Details:*
 ${cleaned.message || 'No additional message details provided.'}
 ━━━━━━━━━━━━━━━━━━━━━━
-🌐 *Sent via Adv. Viveak Wankhade Legal Portal*`
+🌐 *Sent via Adv. Vivek Wankhade Legal Portal*`
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 }
